@@ -20,8 +20,19 @@
     timeline.to(counters[index + 1], { opacity: 1, duration: 0.16 }, center - 0.08);
   });
 
-  captions.forEach(({ start, end }, index) => {
-    const selector = `#caption-${index}`;
+  captions.forEach(({ start, end, words }, index) => {
+    const caption = document.getElementById("caption-" + index);
+    if (words) {
+      timeline.set(caption, { opacity: 1 }, start);
+      timeline.set(caption, { opacity: 0 }, end);
+      const spans = caption.querySelectorAll(".caption-word");
+      words.forEach((word, index) => {
+        timeline.set(spans[index], { color: "var(--caption)" }, word.start);
+        timeline.set(spans[index], { color: "#fff6d2" }, word.end);
+      });
+      return;
+    }
+    const selector = caption;
     const fade = Math.min(0.19, (end - start) / 3);
     timeline.fromTo(selector, { opacity: 0, y: 16, scale: 0.94 }, {
       opacity: 1, y: 0, scale: 1, duration: fade, ease: "power2.out",

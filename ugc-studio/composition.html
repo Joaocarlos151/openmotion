@@ -8,36 +8,38 @@
   <script src="gsap.min.js"></script>
 </head>
 <body>
-  <main id="ad" data-composition-id="ad" data-width="720" data-height="1280" data-start="0" data-duration="%%DURATION%%" data-fps="24" style="%%THEME%%">
-    <section class="product" aria-label="Livro digital">
-      <header class="product-header"><span class="mark" aria-hidden="true">✦</span><span>%%LABEL%%</span></header>
-      <div class="book-stage">
-        <div class="book">
-          <div class="cover"></div>
-          <div class="paper-stack"></div>
-          <div class="base-page left">%%LEFT%%</div>
-          <div class="base-page right">%%RIGHT%%</div>
-          %%LEAVES%%
-          <div class="spine"></div>
+  <main id="ad" data-composition-id="ad" data-width="%%WIDTH%%" data-height="%%HEIGHT%%" data-start="0" data-duration="%%DURATION%%" data-fps="24" style="%%THEME%%">
+    <div class="layout">
+      <section class="product" aria-label="Livro digital">
+        <header class="product-header"><span class="mark" aria-hidden="true">✦</span><span>%%LABEL%%</span></header>
+        <div class="book-stage">
+          <div class="book">
+            <div class="cover"></div>
+            <div class="paper-stack"></div>
+            <div class="base-page left">%%LEFT%%</div>
+            <div class="base-page right">%%RIGHT%%</div>
+            %%LEAVES%%
+            <div class="spine"></div>
+          </div>
         </div>
-      </div>
-      <div class="pagination">%%COUNTERS%%</div>
-    </section>
-    <section class="presenter" aria-label="Apresentadora">
-      <div class="placeholder">
-        <div class="viewfinder" aria-hidden="true"></div>
-        <div class="portrait" aria-hidden="true"><i></i><b></b></div>
-        <div class="placeholder-label">%%PRESENTER_LABEL%%</div>
-      </div>
-      %%TAKES%%
-    </section>
-    %%CAPTIONS%%
-    <section class="cta">
-      <div class="cta-image">%%COVER%%</div>
-      <div class="cta-title">%%CTA_TITLE%%</div>
-      <div class="cta-action">%%CTA_ACTION%% <span aria-hidden="true">↗</span></div>
-    </section>
-    %%NARRATION%%
+        <div class="pagination">%%COUNTERS%%</div>
+      </section>
+      <section class="presenter" aria-label="Apresentadora">
+        <div class="placeholder">
+          <div class="viewfinder" aria-hidden="true"></div>
+          <div class="portrait" aria-hidden="true"><i></i><b></b></div>
+          <div class="placeholder-label">%%PRESENTER_LABEL%%</div>
+        </div>
+        %%TAKES%%
+      </section>
+      %%CAPTIONS%%
+      <section class="cta">
+        <div class="cta-image">%%COVER%%</div>
+        <div class="cta-title">%%CTA_TITLE%%</div>
+        <div class="cta-action">%%CTA_ACTION%% <span aria-hidden="true">↗</span></div>
+      </section>
+    </div>
+    %%AUDIO%%
   </main>
   <script>window.adTiming = %%TIMING%%;</script>
   <script src="timeline.js"></script>

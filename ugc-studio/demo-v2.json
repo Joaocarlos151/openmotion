@@ -1,0 +1,23 @@
+{
+  "title": "Semana em Foco",
+  "label": "GUIA DIGITAL DEMONSTRATIVO",
+  "duration": 15,
+  "resolution": "1080x1920",
+  "pdf": "produto-demo.pdf",
+  "pages": [1, 2, 3, 4, 5, 6],
+  "turns": [{ "start": 4.5, "duration": 1 }, { "start": 8.2, "duration": 1 }],
+  "presenter": [],
+  "presenterLabel": "Espaço da apresentadora",
+  "narration": { "file": "private/demo-v2/narration.wav", "start": 0.25, "volume": 0.92 },
+  "wordCaptions": { "file": "private/demo-v2/words.json", "wordsPerCaption": 4 },
+  "theme": {
+    "top": "#c4d8c6",
+    "bottom": "#1b332b",
+    "ink": "#172e23",
+    "accent": "#e8f19a",
+    "caption": "#ffe537",
+    "font": "DejaVu Sans, sans-serif",
+    "displayFont": "DejaVu Serif, serif"
+  },
+  "cta": { "start": 10.25, "title": "Semana em Foco", "action": "Conheça o guia" }
+}

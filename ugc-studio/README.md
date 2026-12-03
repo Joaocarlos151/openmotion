@@ -1,6 +1,6 @@
 # UGC Ads Studio MVP
 
-Motor local de anúncios verticais de PDF. O exemplo **Semana em Foco** usa seis páginas fictícias, duas viradas, legendas sincronizadas com a sequência visual e uma chamada final. A área inferior mostra um marcador de posição. O exemplo é silencioso e aceita uma faixa separada de narração.
+Motor local de anúncios verticais de PDF. O exemplo **Semana em Foco** usa seis páginas fictícias, duas viradas, legendas sincronizadas com a sequência visual e uma chamada final. A área inferior mostra um marcador de posição. O exemplo original é silencioso e aceita uma faixa separada de narração. A demonstração `demo-v2.json` usa voz sintética em português brasileiro e legendas por palavra.
 
 ## Instalação e renderização
 
@@ -22,17 +22,30 @@ Copie `demo.json` para outro JSON na mesma pasta e altere os campos abaixo. Cami
 | --- | --- |
 | `pdf` e `pages` | Indique seu PDF e selecione uma lista par de páginas numeradas a partir de 1. Cada dupla compõe uma abertura. Para um PDF com número ímpar de páginas selecionadas, acrescente uma página de apoio ao PDF ou selecione apenas as duplas desejadas. |
 | `turns` | Configure um objeto `{ "start": 2.5, "duration": 0.9 }` para cada troca de dupla. Use segundos, em ordem cronológica, e finalize a última virada antes do CTA. |
-| `presenter` | Adicione um ou mais objetos `{ "file": "take.mp4", "start": 0, "duration": 4, "offset": 0.25, "position": "50% 35%" }`. `offset` é o ponto de entrada no arquivo, `position` ajusta o enquadramento do recorte e `start` é o ponto de entrada no anúncio. Os takes são recortados, normalizados e silenciados. O marcador aparece nos intervalos sem take. |
+| `resolution` | Use `720x1280` ou `1080x1920`. Sem o campo, mantenha o formato de 720 × 1280 do protótipo. |
+| `presenter` | Adicione um ou mais objetos `{ "file": "take.mp4", "start": 0, "duration": 4, "offset": 0.25, "position": "50% 35%" }`. `offset` é o ponto de entrada no arquivo, `position` ajusta o enquadramento do recorte e `start` é o ponto de entrada no anúncio. Os takes são recortados e normalizados. O áudio da primeira faixa de cada take é extraído no mesmo recorte e entra na mixagem. Use `"audio": false` para silenciar um take ou `"volume": 0.5` para baixar seu volume. Takes sem faixa de áudio e intervalos sem takes são aceitos. |
 | `script` e `captions` | Edite o roteiro em linhas. Uma legenda usa `{ "start": 0.2, "end": 2.1, "line": 0 }` para exibir a primeira linha ou `"text"` para exibir um texto independente. Ajuste os tempos à fala real ao trocar a narração. |
-| `narration` | Use `{ "file": "voz.wav", "start": 0.15, "volume": 0.9 }`. O motor preenche silêncio ou recorta a faixa no final do anúncio. Para usar o áudio de um take, extraia-o com FFmpeg e indique o arquivo nesse campo. |
+| `wordCaptions` | Informe `{ "file": "private/palavras.json", "wordsPerCaption": 4 }` para usar o JSON do Faster Whisper e destacar a palavra ativa. O `offset` opcional alinha a transcrição ao vídeo. Por padrão, segue `narration.start` ou zero. |
+| `narration` | Use `{ "file": "voz.wav", "start": 0.15, "volume": 0.9 }`. A narração é mixada com o áudio dos takes, com limitação de picos e preenchimento de silêncio até o final. |
 | `theme` | Ajuste as cinco cores em hexadecimal e informe famílias disponíveis no Chromium via `font` e `displayFont`. As cores internas do livro vêm do PDF. |
 | `label`, `title` e `cta` | Altere o rótulo exibido acima do livro, o nome do produto e os campos `start`, `title` e `action` da tela final. |
 | `duration` | Informe segundos equivalentes a um número inteiro de quadros a 24 fps. Ajuste os intervalos e deixe tempo suficiente para a leitura da tela final. |
 
 A composição base está em `composition.html`, o estilo em `studio.css` e os movimentos em `timeline.js`. O código usa a frente e o verso de cada folha, rotação em torno da lombada, perspectiva e um gradiente de luz animado. Para recriar o material fictício, rode `python3 demo-pdf.py` com ReportLab instalado. O PDF pronto já acompanha o pacote.
 
-## Voz e transcrição locais
+## Gerar a demo narrada de 15 segundos
 
-Use ambientes virtuais Python separados do motor. O caminho CPU com menor consumo para transcrição é `faster-whisper==1.2.1` com o modelo multilíngue `tiny` ou `base`, `device="cpu"`, `compute_type="int8"`, `cpu_threads=2` e `language="pt"`. Converta os campos `start`, `end` e `text` dos segmentos para o array `captions` e revise os cortes.
+Use Python 3.12 para o ambiente separado de voz. A primeira execução precisa baixar as dependências e os pesos públicos. A inferência usa CPU. Os modelos e a mídia gerada ficam em caminhos ignorados.
 
-Para Kokoro, use Python 3.12, uma build CPU do PyTorch, `kokoro==0.9.4` e a voz brasileira `pf_dora` com `KPipeline(lang_code="p", repo_id="hexgrad/Kokoro-82M")`. A cadeia de fonetização usa eSpeak NG. Exporte a síntese para WAV e passe o caminho em `narration`. A instalação de modelos e a qualidade da fala ficaram fora da validação do render. [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) · [Vozes Kokoro](https://huggingface.co/hexgrad/Kokoro-82M/tree/main/voices)
+```bash
+./install.sh
+./install-voice.sh .venv-voice
+mkdir -p private/demo-v2
+.venv-voice/bin/python voice.py synthesize --speed 0.85 demo-v2.txt private/demo-v2/narration.wav
+.venv-voice/bin/python voice.py transcribe --model base private/demo-v2/narration.wav private/demo-v2/words.json
+./render.sh demo-v2.json private/demo-v2/ugc-demo-v2.mp4
+```
+
+Para trabalhar com pesos já baixados, passe `--model-dir` ao Kokoro e um diretório CTranslate2 em `--model` ao Faster Whisper. O diretório do Kokoro contém `config.json`, `kokoro-v1_0.pth` e `voices/pf_dora.pt` da distribuição pública. O modelo `base` deve ser multilíngue. A transcrição usa FFmpeg para decodificar PCM mono de 16 kHz e o Whisper produz tempos por palavra, em português. As palavras aparecem em grupos curtos e a palavra ativa usa a cor `theme.caption`. Revise a transcrição e os tempos antes de usar material real.
+
+Guarde PDFs, takes, configurações reais e exports em `private/`, inclusive quando a extensão for incomum. O `.gitignore` também cobre extensões usuais e arquivos de credenciais no módulo. Arquivos fictícios já rastreados continuam disponíveis.
