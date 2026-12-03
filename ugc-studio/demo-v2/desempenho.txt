@@ -1,0 +1,39 @@
+UGC Ads Studio — Fase 3
+Anúncio fictício Semana em Foco. Código de render original no commit 44e06d68.
+
+Arquivos originais
+720 × 1280: 1.278.436 bytes • 22,241 s de render • 24,086 s para o comando completo.
+  Pico amostrado: 421.470.208 bytes de RSS somado e 13.508.608 bytes de espaço temporário.
+1080 × 1920: 2.077.533 bytes • 34,003 s de render • 35,956 s para o comando completo.
+  Pico amostrado: 666.497.024 bytes de RSS somado e 13.828.096 bytes de espaço temporário.
+Amostragem a cada 200 ms. RSS somado pode contar páginas compartilhadas mais de uma vez.
+Ambos: H.264/yuv420p, AAC, 24 fps, 360 quadros, 15,000 s. CPU, um worker por render.
+FFmpeg com -xerror decodificou vídeo e áudio inteiros. Lint sem erros nem avisos.
+Revisão visual de oito quadros: viradas, mudança da palavra destacada e CTA.
+A apresentadora é um marcador gráfico e o produto é fictício.
+
+Voz e transcrição
+Kokoro 0.9.4 com pf_dora, velocidade 0,85: 10,34 s de execução para 11,975 s de WAV.
+Faster Whisper 1.2.1 com base multilíngue e CPU INT8: 3,53 s e 33 palavras temporizadas.
+O rascunho tiny não foi usado nas legendas do render publicado.
+O WAV publicado é a saída original da síntese usada no anúncio.
+
+Comparação com o roteiro
+33 palavras no roteiro e 33 na transcrição base. Após normalizar caixa e pontuação:
+zero palavras substituídas, omitidas ou adicionadas.
+Diferenças literais numeradas: 5 improviso? → improviso,; 6 Com → com;
+9 e 31 Semana → semana; 11 e 33 Foco → foco (pontuação ao redor preservada).
+Os timestamps são relativos ao WAV. O anúncio soma 0,25 s ao posicionar a narração.
+
+Limites auditados
+O teste de takes usou tons sintéticos e verificou recorte, sobreposição e audio: false.
+A ausência de faixa de áudio é aceita. O extrator usa a primeira faixa quando presente.
+A naturalidade e a qualidade da locução ainda dependem de escuta humana.
+Os arquivos destes dois renders foram copiados sem recodificação.
+
+Reprodução em diretório limpo
+A auditoria reinstalou npm e Python em um diretório e ambiente virtual novos,
+baixou os pesos nas revisões documentadas e verificou os sete hashes de modelo.
+A nova síntese, a transcrição e os dois renders passaram. Os bytes regenerados
+diferiram dos originais. O Whisper escreveu “Revisse” no lugar de “Revise” e os
+tempos por palavra variaram em até 60 ms. Isso não altera os originais preservados.

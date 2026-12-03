@@ -49,3 +49,5 @@ mkdir -p private/demo-v2
 Para trabalhar com pesos já baixados, passe `--model-dir` ao Kokoro e um diretório CTranslate2 em `--model` ao Faster Whisper. O diretório do Kokoro contém `config.json`, `kokoro-v1_0.pth` e `voices/pf_dora.pt` da distribuição pública. O modelo `base` deve ser multilíngue. A transcrição usa FFmpeg para decodificar PCM mono de 16 kHz e o Whisper produz tempos por palavra, em português. As palavras aparecem em grupos curtos e a palavra ativa usa a cor `theme.caption`. Revise a transcrição e os tempos antes de usar material real.
 
 Guarde PDFs, takes, configurações reais e exports em `private/`, inclusive quando a extensão for incomum. O `.gitignore` também cobre extensões usuais e arquivos de credenciais no módulo. Arquivos fictícios já rastreados continuam disponíveis.
+
+Para repetir a compilação auditada, use o [procedimento com revisões e hashes dos modelos](REPRODUCAO.md). Os termos dos componentes e os limites de uso comercial estão em [Licenças](LICENCAS.md).

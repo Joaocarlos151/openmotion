@@ -1,0 +1,204 @@
+{
+  "language": "pt",
+  "duration": 11.975,
+  "words": [
+    {
+      "text": "Sua",
+      "start": 0.0,
+      "end": 0.38,
+      "probability": 0.8584
+    },
+    {
+      "text": "semana",
+      "start": 0.38,
+      "end": 0.66,
+      "probability": 0.9847
+    },
+    {
+      "text": "começa",
+      "start": 0.66,
+      "end": 1.24,
+      "probability": 0.9838
+    },
+    {
+      "text": "no",
+      "start": 1.24,
+      "end": 1.42,
+      "probability": 0.9816
+    },
+    {
+      "text": "improviso,",
+      "start": 1.42,
+      "end": 2.24,
+      "probability": 0.7695
+    },
+    {
+      "text": "com",
+      "start": 2.48,
+      "end": 2.6,
+      "probability": 0.9844
+    },
+    {
+      "text": "o",
+      "start": 2.6,
+      "end": 2.74,
+      "probability": 0.7845
+    },
+    {
+      "text": "guia",
+      "start": 2.74,
+      "end": 2.86,
+      "probability": 0.8386
+    },
+    {
+      "text": "semana",
+      "start": 2.86,
+      "end": 3.16,
+      "probability": 0.719
+    },
+    {
+      "text": "em",
+      "start": 3.16,
+      "end": 3.38,
+      "probability": 0.2854
+    },
+    {
+      "text": "foco,",
+      "start": 3.38,
+      "end": 3.78,
+      "probability": 0.9308
+    },
+    {
+      "text": "escolha",
+      "start": 3.92,
+      "end": 4.3,
+      "probability": 0.9765
+    },
+    {
+      "text": "três",
+      "start": 4.3,
+      "end": 4.56,
+      "probability": 0.8506
+    },
+    {
+      "text": "prioridades",
+      "start": 4.56,
+      "end": 5.28,
+      "probability": 0.9611
+    },
+    {
+      "text": "e",
+      "start": 5.28,
+      "end": 5.56,
+      "probability": 0.9506
+    },
+    {
+      "text": "reserve",
+      "start": 5.56,
+      "end": 5.82,
+      "probability": 0.5107
+    },
+    {
+      "text": "tempo",
+      "start": 5.82,
+      "end": 6.3,
+      "probability": 0.9936
+    },
+    {
+      "text": "para",
+      "start": 6.3,
+      "end": 6.54,
+      "probability": 0.9866
+    },
+    {
+      "text": "o",
+      "start": 6.54,
+      "end": 6.64,
+      "probability": 0.985
+    },
+    {
+      "text": "que",
+      "start": 6.64,
+      "end": 6.72,
+      "probability": 0.9956
+    },
+    {
+      "text": "importa.",
+      "start": 6.72,
+      "end": 7.2,
+      "probability": 0.9956
+    },
+    {
+      "text": "Revise",
+      "start": 7.7,
+      "end": 7.96,
+      "probability": 0.6235
+    },
+    {
+      "text": "seu",
+      "start": 7.96,
+      "end": 8.2,
+      "probability": 0.9584
+    },
+    {
+      "text": "plano",
+      "start": 8.2,
+      "end": 8.46,
+      "probability": 0.9925
+    },
+    {
+      "text": "em",
+      "start": 8.46,
+      "end": 8.64,
+      "probability": 0.9765
+    },
+    {
+      "text": "poucos",
+      "start": 8.64,
+      "end": 8.98,
+      "probability": 0.9935
+    },
+    {
+      "text": "minutos.",
+      "start": 8.98,
+      "end": 9.42,
+      "probability": 0.9956
+    },
+    {
+      "text": "Conheça",
+      "start": 10.04,
+      "end": 10.44,
+      "probability": 0.93
+    },
+    {
+      "text": "o",
+      "start": 10.44,
+      "end": 10.54,
+      "probability": 0.9873
+    },
+    {
+      "text": "guia",
+      "start": 10.54,
+      "end": 10.7,
+      "probability": 0.9749
+    },
+    {
+      "text": "semana",
+      "start": 10.7,
+      "end": 11.0,
+      "probability": 0.9864
+    },
+    {
+      "text": "em",
+      "start": 11.0,
+      "end": 11.22,
+      "probability": 0.9914
+    },
+    {
+      "text": "foco.",
+      "start": 11.22,
+      "end": 11.64,
+      "probability": 0.997
+    }
+  ]
+}
