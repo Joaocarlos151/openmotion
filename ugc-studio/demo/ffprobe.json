@@ -1,0 +1,24 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "avg_frame_rate": "24/1",
+            "nb_frames": "240"
+        }
+    ],
+    "format": {
+        "duration": "10.000000",
+        "size": "959933",
+        "bit_rate": "767946"
+    }
+}
