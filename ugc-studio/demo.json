@@ -1,0 +1,64 @@
+{
+  "title": "Semana em Foco",
+  "label": "GUIA DIGITAL DEMONSTRATIVO",
+  "duration": 10,
+  "pdf": "produto-demo.pdf",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "turns": [
+    {
+      "start": 2.48,
+      "duration": 0.88
+    },
+    {
+      "start": 5.12,
+      "duration": 0.9
+    }
+  ],
+  "presenter": [],
+  "presenterLabel": "Espaço da apresentadora",
+  "narration": null,
+  "theme": {
+    "top": "#c4d8c6",
+    "bottom": "#1b332b",
+    "ink": "#172e23",
+    "accent": "#e8f19a",
+    "caption": "#ffe537",
+    "font": "DejaVu Sans, sans-serif",
+    "displayFont": "DejaVu Serif, serif"
+  },
+  "captions": [
+    {
+      "start": 0.12,
+      "end": 2.48,
+      "line": 0
+    },
+    {
+      "start": 2.48,
+      "end": 5.12,
+      "line": 1
+    },
+    {
+      "start": 5.12,
+      "end": 7.66,
+      "line": 2
+    }
+  ],
+  "cta": {
+    "start": 7.7,
+    "title": "Semana em Foco",
+    "action": "Conheça o guia"
+  },
+  "script": [
+    "Sua semana já começa\nno improviso?",
+    "Escolha três prioridades.",
+    "Reserve tempo para\no que importa.",
+    "Conheça o guia Semana em Foco."
+  ]
+}

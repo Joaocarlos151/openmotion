@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+body { margin: 0; }
+#ad {
+  position: relative; width: 720px; height: 1280px; overflow: hidden; isolation: isolate;
+  font-family: var(--font); color: var(--ink); background: var(--bottom);
+}
+.product {
+  position: absolute; inset: 0 0 auto; height: 620px; overflow: hidden;
+  background: radial-gradient(ellipse at 48% 30%, #fff7 0%, transparent 57%), var(--top);
+}
+.product-header {
+  position: absolute; top: 49px; left: 54px; display: flex; align-items: center;
+  gap: 12px; font-size: 15px; font-weight: 700; letter-spacing: .17em;
+}
+.mark {
+  display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%;
+  color: var(--accent); background: var(--ink); font-size: 19px; letter-spacing: 0;
+}
+.book-stage {
+  position: absolute; left: 80px; top: 154px; width: 560px; height: 352px;
+  perspective: 1000px; perspective-origin: 49% 38%;
+}
+.book {
+  position: absolute; inset: 0; transform: rotateX(11deg) rotateZ(-6deg);
+  transform-style: preserve-3d;
+}
+.cover {
+  position: absolute; inset: -8px -10px -13px; border-radius: 8px 10px 10px 8px;
+  background: #263d2d; box-shadow: 5px 28px 37px #142d2460, 0 70px 65px #142d2432;
+}
+.paper-stack {
+  position: absolute; inset: 4px -1px -8px; border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, #d2c6a5 0 1px, #eee6d0 1px 3px);
+  box-shadow: 0 3px 2px #121e17a0;
+}
+.base-page, .leaf { position: absolute; top: 0; bottom: 0; width: 50%; }
+.left { left: 0; } .right, .leaf { left: 50%; }
+.leaf { transform-origin: left center; transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; backface-visibility: hidden; }
+.back { transform: rotateY(180deg); }
+.base-page, .face { background: #f5eddd; overflow: hidden; }
+.base-page img, .face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.left::after, .right::after, .front::after, .back::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.left::after, .back::after { background: linear-gradient(90deg, #fff2, transparent 82%, #211f1840); }
+.right::after, .front::after { background: linear-gradient(90deg, #211f1850, transparent 15%, #fff3 75%, #18180b13); }
+.fold-shade {
+  position: absolute; inset: 0; opacity: 0; z-index: 2;
+  background: linear-gradient(90deg, #0006 0%, transparent 44%, #fff7 68%, #0004);
+}
+.spine {
+  position: absolute; left: calc(50% - 1px); top: 0; width: 2px; bottom: 0;
+  background: #131e1777; transform: translateZ(15px);
+}
+.pagination { position: absolute; bottom: 37px; width: 100%; height: 22px; text-align: center; }
+.pagination span { position: absolute; inset: 0; font-size: 14px; font-weight: 700; letter-spacing: .17em; }
+.presenter {
+  position: absolute; top: 620px; bottom: 0; width: 100%;
+  border-top: 2px solid #fff4; overflow: hidden; color: var(--accent);
+}
+.placeholder {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #ffffff19 0%, transparent 58%),
+    repeating-linear-gradient(90deg, #ffffff07 0 1px, transparent 1px 48px), var(--bottom);
+}
+.viewfinder {
+  position: absolute; inset: 64px 123px 111px;
+  border: 2px dashed #ffffff30; border-radius: 42px;
+}
+.portrait {
+  position: absolute; width: 213px; height: 213px; top: 126px; left: 254px;
+  border-radius: 50%; overflow: hidden; border: 2px solid #ffffff42; background: #ffffff0c;
+}
+.portrait i, .portrait b {
+  position: absolute; display: block; background: #b5c7a9; opacity: .61;
+}
+.portrait i { width: 67px; height: 76px; top: 35px; left: 71px; border-radius: 48%; }
+.portrait b { width: 160px; height: 110px; top: 122px; left: 25px; border-radius: 50% 50% 0 0; }
+.placeholder-label {
+  position: absolute; width: 100%; top: 352px; text-align: center;
+  font-size: 14px; letter-spacing: .13em; text-transform: uppercase;
+}
+.presenter video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.caption {
+  position: absolute; z-index: 5; bottom: 75px; left: 32px; width: 656px;
+  text-align: center; font-size: 48px; line-height: 1.14; font-weight: 900;
+  color: var(--caption); -webkit-text-stroke: 8px #15130d;
+  paint-order: stroke fill; white-space: pre-line; text-shadow: 0 5px 5px #000a;
+  opacity: 0;
+}
+.cta {
+  position: absolute; z-index: 9; inset: 0; display: grid; justify-items: center;
+  align-content: center; gap: 32px; opacity: 0; text-align: center;
+  background: radial-gradient(ellipse at 50% 25%, #ffffff87, transparent 65%), var(--top);
+}
+.cta-image {
+  display: grid; place-items: center; width: 210px; height: 270px; margin-bottom: 30px;
+  border-radius: 3px 9px 9px 3px; overflow: hidden; background: #f5eddd;
+  box-shadow: 5px 3px #e6dcc2, 9px 6px var(--ink), 18px 28px 35px #10291c50;
+  transform: rotate(-8deg);
+}
+.cta-image img { width: 100%; height: 100%; object-fit: contain; }
+.cta-title { max-width: 620px; font-family: var(--display-font); font-size: 68px; letter-spacing: -.045em; }
+.cta-action {
+  max-width: 640px; padding: 20px 32px; border-radius: 100px; font-size: 28px;
+  font-weight: 700; background: var(--ink); color: var(--accent);
+}
+.cta-action span { padding-left: 9px; }
